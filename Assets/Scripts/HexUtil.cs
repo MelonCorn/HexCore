@@ -2,19 +2,19 @@ using UnityEngine;
 
 public static class HexUtil
 {
-    // À°°¢Çü ÀÎÁ¢ ¿©¼¸ ¹æÇâ
+    // ìœ¡ê°í˜• ì¸ì ‘ ì—¬ì„¯ ë°©í–¥
     private static readonly Vector2Int[] Directions =
     {
-            new(1, 0),                  // 0 ¿ì
-            new(0, 1),                  // 1 ¿ì»ó
-            new(-1, 1),                 // 2 ÁÂ»ó
-            new(-1, 0),                 // 3 ÁÂ
-            new(0, -1),                 // 4 ÁÂÇÏ
-            new(1, -1)                  // 5 ¿ìÇÏ
+            new(1, 0),                  // 0 ìš°
+            new(0, 1),                  // 1 ìš°ìƒ
+            new(-1, 1),                 // 2 ì¢Œìƒ
+            new(-1, 0),                 // 3 ì¢Œ
+            new(0, -1),                 // 4 ì¢Œí•˜
+            new(1, -1)                  // 5 ìš°í•˜
         };
 
 
-    // ³í¸® ÁÂÇ¥ -> ½ÇÁ¦ À§Ä¡·Î º¯È¯
+    // ë…¼ë¦¬ ì¢Œí‘œ -> ì‹¤ì œ ìœ„ì¹˜ë¡œ ë³€í™˜
     public static Vector2 ToWorld(Vector2Int coord, float radius)
     {
         float x = Mathf.Sqrt(3f)
@@ -26,7 +26,7 @@ public static class HexUtil
         return new Vector2(x, y);
     }
 
-    // µÎ Å¸ÀÏ »çÀÌ °Å¸®
+    // ë‘ íƒ€ì¼ ì‚¬ì´ ê±°ë¦¬
     public static int Distance(Vector2Int a, Vector2Int b)
     {
         int q = a.x - b.x;
@@ -40,7 +40,7 @@ public static class HexUtil
         );
     }
 
-    // ÀÎÁ¢ ÁÂÇ¥
+    // ì¸ì ‘ ì¢Œí‘œ
     public static Vector2Int GetNeighbor(
         Vector2Int coord, int direction)
     {

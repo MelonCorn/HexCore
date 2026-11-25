@@ -1,48 +1,71 @@
 
+using System.Collections.Generic;
 using UnityEngine;
+
 
 public class HexGridGenerator : MonoBehaviour
 {
-    [Header("±×¸®µå ¼¼ÆÃ")]
-    [SerializeField] private GameObject hexPrefab;                      // Çí½º ÇÁ¸®ÆÕ
-    [SerializeField, Min(1)] private int mapRadius = 3;                 // ¸Ê ¹İÁö¸§
-    private const float TileRadius = 0.5f;                              // Å¸ÀÏ ¹İÁö¸§
+    [Header("ê·¸ë¦¬ë“œ ì„¸íŒ…")]
+    [SerializeField] private HexTile hexPrefab;                         // í—¥ìŠ¤ í”„ë¦¬íŒ¹
+    [SerializeField, Min(1)] private int mapRadius = 3;                 // ë§µ ë°˜ì§€ë¦„
+    private const float TileRadius = 0.5f;                              // íƒ€ì¼ ë°˜ì§€ë¦„
 
-    [Header("Ä«¸Ş¶ó ¼¼ÆÃ")]
-    [SerializeField] private Camera targetCamera;                       // Á¶Àı Ä«¸Ş¶ó
-    [SerializeField, Min(0f)] private float cameraPadding = 0.3f;       // Ä«¸Ş¶ó ÆĞµù
+    private readonly Dictionary<Vector2Int, HexTile> _tiles = new();    // ì „ì²´ íƒ€ì¼ ëª©ë¡
+
+    public int TileCount => _tiles.Count;                               // íƒ€ì¼ ìˆ˜
+
+
+
+    [Header("ì¹´ë©”ë¼ ì„¸íŒ…")]
+    [SerializeField] private Camera targetCamera;                       // ì¡°ì ˆ ì¹´ë©”ë¼
+    [SerializeField, Min(0f)] private float cameraPadding = 0.3f;       // ì¹´ë©”ë¼ íŒ¨ë”©
 
     private void Start()
     {
-        GenerateGrid();      // ±×¸®µå »ı¼º
-        FitCamera();         // Ä«¸Ş¶ó Á¶Àı
+        GenerateGrid();      // ê·¸ë¦¬ë“œ ìƒì„±
+        FitCamera();         // ì¹´ë©”ë¼ ì¡°ì ˆ
+
+
+        Debug.Log($"ì „ì²´ íƒ€ì¼ ê°œìˆ˜: {TileCount}");
+
+        Vector2Int coord = new(1, 0);
+
+        foreach (HexTile tile in GetNeighbors(coord))
+        {
+            Debug.Log($"ì¸ì ‘í•œ íƒ€ì¼: {tile.Coordinate}");
+        }
     }
 
 
 
-    // ±×¸®µå »ı¼º
+    // ê·¸ë¦¬ë“œ ìƒì„±
     private void GenerateGrid()
     {
         for (int q = -mapRadius; q <= mapRadius; q++)
         {
             for (int r = -mapRadius; r <= mapRadius; r++)
             {
-                int distance = GetHexDistance(q, r);
+                Vector2Int coord = new(q, r);
 
-                // Áß¾Ó ´ëÆ÷ °ø°£ ¹× ¸Ê ¿ÜºÎ Á¦¿Ü
+                int distance = HexUtil.Distance(Vector2Int.zero, coord);
+
                 if (distance == 0 || distance > mapRadius)
                     continue;
 
-                GameObject tile = Instantiate(hexPrefab, transform);
+                HexTile tile = Instantiate(hexPrefab, transform);
 
-                tile.transform.localPosition = HexToWorld(q, r);
+                tile.transform.localPosition = HexUtil.ToWorld(coord, TileRadius);
 
                 tile.name = $"Hex ({q}, {r})";
+
+                tile.Initialize(coord);
+
+                _tiles.Add(coord, tile);
             }
         }
     }
 
-    // Axial ÁÂÇ¥ -> Unity °ø°£ ÁÂÇ¥ º¯È¯
+    // Axial ì¢Œí‘œ -> Unity ê³µê°„ ì¢Œí‘œ ë³€í™˜
     private Vector2 HexToWorld(int q, int r)
     {
         float x = Mathf.Sqrt(3f) * TileRadius * (q + r * 0.5f);
@@ -52,7 +75,7 @@ public class HexGridGenerator : MonoBehaviour
         return new Vector2(x, y);
     }
 
-    // ¿øÁ¡¿¡¼­ À°°¢Çü Grid °Å¸®
+    // ì›ì ì—ì„œ ìœ¡ê°í˜• Grid ê±°ë¦¬
     private int GetHexDistance(int q, int r)
     {
         return Mathf.Max(
@@ -62,7 +85,29 @@ public class HexGridGenerator : MonoBehaviour
         );
     }
 
-    // ¸Ê ´Ù µé¾î¿Àµµ·Ï Ä«¸Ş¶ó Á¶Àı
+    // ì¢Œí‘œ íƒ€ì¼ ì¡´ì¬ ì—¬ë¶€ í™•ì¸
+    public bool TryGetTile(Vector2Int coord, out HexTile tile)
+    {
+        return _tiles.TryGetValue(coord, out tile);
+    }
+
+    public IEnumerable<HexTile> GetNeighbors(Vector2Int coord)
+    {
+        for (int i = 0; i < 6; i++)
+        {
+            Vector2Int neighbor = HexUtil.GetNeighbor(coord, i);
+
+            if (_tiles.TryGetValue(neighbor, out HexTile tile))
+            {
+                yield return tile;
+            }
+        }
+    }
+
+
+
+
+    // ë§µ ë‹¤ ë“¤ì–´ì˜¤ë„ë¡ ì¹´ë©”ë¼ ì¡°ì ˆ
     private void FitCamera()
     {
         if (targetCamera == null)
