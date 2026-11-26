@@ -55,7 +55,7 @@ public class HexGridGenerator : MonoBehaviour
 
                 HexTile tile = Instantiate(hexPrefab, transform);
 
-                tile.transform.localPosition = HexUtil.ToLocalPosition(coord, HexUtil.TileRadius);
+                tile.transform.localPosition = HexUtil.ToLocalPosition(coord);
 
                 tile.name = $"Hex ({q}, {r})";
 
@@ -66,6 +66,15 @@ public class HexGridGenerator : MonoBehaviour
                 _tiles.Add(coord, tile);
             }
         }
+    }
+
+    // 월드 좌표 역변환
+    public Vector2Int WorldToHex(Vector2 worldPosition)
+    {
+        //월드 좌표 -> 현재 오브젝트 기준 로컬 좌표로
+        Vector2 localPosition = transform.InverseTransformPoint(worldPosition);
+
+        return HexUtil.LocalToHex(localPosition);
     }
 
     // 좌표 타일 존재 여부 확인
@@ -146,6 +155,34 @@ public class HexGridGenerator : MonoBehaviour
         position.z = targetCamera.transform.position.z;
 
         targetCamera.transform.position = position;
+    }
+
+
+
+    [ContextMenu("Coordinate Conversion")]
+    private void TestCoordinateConversion()
+    {
+        int failedCount = 0;
+
+        foreach (Vector2Int coord in _tiles.Keys)
+        {
+            Vector2 localPosition =
+                HexUtil.ToLocalPosition(coord);
+
+            Vector2Int result =
+                HexUtil.LocalToHex(localPosition);
+
+            if (coord != result)
+            {
+                failedCount++;
+
+                Debug.LogError($"변환 실패 : {coord} -> {result}");
+            }
+        }
+
+        Debug.Log(
+            $"테스트 성공: 타일 {_tiles.Count} 개, " +
+            $"변환 실패 : {failedCount} 개");
     }
 }
 
