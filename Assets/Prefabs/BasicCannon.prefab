@@ -42,6 +42,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2189632439837834756}
+  - component: {fileID: -5855949498572533795}
   m_Layer: 0
   m_Name: BasicCannon
   m_TagString: Untagged
@@ -66,6 +67,21 @@ Transform:
   - {fileID: 1986987291653838971}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &-5855949498572533795
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4104043683808720505}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e5c6d26f476a743baa0c186c706621, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BasicCannon
+  data: {fileID: 11400000, guid: 93e24335c5c5c024eb18cb06dd2172a1, type: 2}
+  barrelPivot: {fileID: 1986987291653838971}
+  firePoint: {fileID: 6664659026173884275}
 --- !u!1 &5671213645606222866
 GameObject:
   m_ObjectHideFlags: 0
