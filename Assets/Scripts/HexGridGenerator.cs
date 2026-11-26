@@ -9,6 +9,7 @@ public class HexGridGenerator : MonoBehaviour
     [SerializeField] private HexTile hexPrefab;                         // 헥스 프리팹
     [SerializeField, Min(1)] private int mapRadius = 3;                 // 맵 반지름
     private const float TileRadius = 0.5f;                              // 타일 반지름
+    private const int CoreRadius = 1;                                   // 중앙 대포용 공간
 
     private readonly Dictionary<Vector2Int, HexTile> _tiles = new();    // 전체 타일 목록
 
@@ -49,7 +50,8 @@ public class HexGridGenerator : MonoBehaviour
 
                 int distance = HexUtil.Distance(Vector2Int.zero, coord);
 
-                if (distance == 0 || distance > mapRadius)
+                // 중앙쪽 비우기
+                if (distance <= CoreRadius || distance > mapRadius)
                     continue;
 
                 HexTile tile = Instantiate(hexPrefab, transform);
