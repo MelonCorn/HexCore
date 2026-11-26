@@ -1,7 +1,15 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public static class HexUtil
 {
+
+    public const float TileRadius = 0.5f;                                    // 타일 반지름
+    public const float TileHeight = TileRadius * 2f;                         // 타일 높이
+    public const float RowSpacing = TileRadius * 1.5f;                       // 행 간격
+
+    public static readonly float TileWidth = Mathf.Sqrt(3f) * TileRadius;    // 타일 너비
+
+
     // 육각형 인접 여섯 방향
     private static readonly Vector2Int[] Directions =
     {
@@ -15,13 +23,10 @@ public static class HexUtil
 
 
     // 논리 좌표 -> 실제 위치로 변환
-    public static Vector2 ToWorld(Vector2Int coord, float radius)
+    public static Vector2 ToLocalPosition(Vector2Int coord, float radius)
     {
-        float x = Mathf.Sqrt(3f)
-                  * radius
-                  * (coord.x + coord.y * 0.5f);
-
-        float y = 1.5f * radius * coord.y;
+        float x = TileWidth * (coord.x + coord.y * 0.5f);
+        float y = RowSpacing * coord.y;
 
         return new Vector2(x, y);
     }

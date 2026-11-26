@@ -8,7 +8,6 @@ public class HexGridGenerator : MonoBehaviour
     [Header("그리드 세팅")]
     [SerializeField] private HexTile hexPrefab;                         // 헥스 프리팹
     [SerializeField, Min(1)] private int mapRadius = 3;                 // 맵 반지름
-    private const float TileRadius = 0.5f;                              // 타일 반지름
     private const int CoreRadius = 1;                                   // 중앙 대포용 공간
 
     private readonly Dictionary<Vector2Int, HexTile> _tiles = new();    // 전체 타일 목록
@@ -56,7 +55,7 @@ public class HexGridGenerator : MonoBehaviour
 
                 HexTile tile = Instantiate(hexPrefab, transform);
 
-                tile.transform.localPosition = HexUtil.ToWorld(coord, TileRadius);
+                tile.transform.localPosition = HexUtil.ToLocalPosition(coord, HexUtil.TileRadius);
 
                 tile.name = $"Hex ({q}, {r})";
 
@@ -67,26 +66,6 @@ public class HexGridGenerator : MonoBehaviour
                 _tiles.Add(coord, tile);
             }
         }
-    }
-
-    // Axial 좌표 -> Unity 공간 좌표 변환
-    private Vector2 HexToWorld(int q, int r)
-    {
-        float x = Mathf.Sqrt(3f) * TileRadius * (q + r * 0.5f);
-
-        float y = 1.5f * TileRadius * r;
-
-        return new Vector2(x, y);
-    }
-
-    // 원점에서 육각형 Grid 거리
-    private int GetHexDistance(int q, int r)
-    {
-        return Mathf.Max(
-            Mathf.Abs(q),
-            Mathf.Abs(r),
-            Mathf.Abs(q + r)
-        );
     }
 
     // 좌표 타일 존재 여부 확인
@@ -151,10 +130,10 @@ public class HexGridGenerator : MonoBehaviour
             return;
 
         float halfWidth = Mathf.Sqrt(3f)
-                          * TileRadius
+                          * HexUtil.TileRadius
                           * (mapRadius + 0.5f);
 
-        float halfHeight = TileRadius
+        float halfHeight = HexUtil.TileRadius
                            * (1.5f * mapRadius + 1f);
 
         float widthSize = (halfWidth + cameraPadding) / targetCamera.aspect;
