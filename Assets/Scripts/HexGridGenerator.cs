@@ -93,6 +93,28 @@ public class HexGridGenerator : MonoBehaviour
         return _tiles.TryGetValue(coord, out tile);
     }
 
+    // 랜덤 타일 반환
+    public bool TryGetRandomTile(out HexTile tile)
+    {
+        tile = null;
+
+        if (_tiles.Count == 0)
+            return false;
+
+        int index = Random.Range(0, _tiles.Count);
+
+        foreach (HexTile candidate in _tiles.Values)
+        {
+            if (index-- == 0)
+            {
+                tile = candidate;
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     public IEnumerable<HexTile> GetNeighbors(Vector2Int coord)
     {
         for (int i = 0; i < 6; i++)
