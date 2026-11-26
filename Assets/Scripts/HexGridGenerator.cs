@@ -1,4 +1,4 @@
-
+﻿
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -58,7 +58,9 @@ public class HexGridGenerator : MonoBehaviour
 
                 tile.name = $"Hex ({q}, {r})";
 
-                tile.Initialize(coord);
+                tile.Initialize(coord, 100, 10);
+
+                tile.OnDestroyed += HandleTileDestroyed;
 
                 _tiles.Add(coord, tile);
             }
@@ -105,6 +107,17 @@ public class HexGridGenerator : MonoBehaviour
     }
 
 
+    // 타일 파괴 이벤트 구독용
+    private void HandleTileDestroyed(HexTile tile)
+    {
+        // 파괴 시 이벤트 구독 해제
+        tile.OnDestroyed -= HandleTileDestroyed;
+
+        // 타일 목록에거 제거
+        _tiles.Remove(tile.Coordinate);
+
+        Debug.Log($"남은 타일 : {_tiles.Count}");
+    }
 
 
     // 맵 다 들어오도록 카메라 조절
