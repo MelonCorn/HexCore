@@ -8,6 +8,7 @@ public abstract class CannonBase : MonoBehaviour
 
     public double Damage { get; private set; }              // 대미지
     public float AttackInterval { get; private set; }       // 발사 간격
+    public float ProjectileSpeed { get; private set; }      // 투사체 속도
 
     private float _attackTimer;                             // 타이머
 
@@ -18,6 +19,7 @@ public abstract class CannonBase : MonoBehaviour
 
         Damage = data.baseDamage;
         AttackInterval = data.baseAttackInterval;
+        ProjectileSpeed = data.baseProjectileSpeed;
         _attackTimer = 0f;
     }
 

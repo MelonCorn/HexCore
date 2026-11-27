@@ -82,6 +82,7 @@ MonoBehaviour:
   data: {fileID: 11400000, guid: 93e24335c5c5c024eb18cb06dd2172a1, type: 2}
   barrelPivot: {fileID: 1986987291653838971}
   firePoint: {fileID: 6664659026173884275}
+  projectilePrefab: {fileID: 8559528607658644068, guid: 6da831ebe198d7d47a46129aa1815dbc, type: 3}
 --- !u!1 &5671213645606222866
 GameObject:
   m_ObjectHideFlags: 0

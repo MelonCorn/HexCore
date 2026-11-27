@@ -1,9 +1,11 @@
 ﻿using UnityEngine;
+using UnityEngine.UIElements;
 
 public class BasicCannon : CannonBase
 {
-    [SerializeField] private Transform barrelPivot;     // 포구
-    [SerializeField] private Transform firePoint;       // 발사 위치
+    [SerializeField] private Transform barrelPivot;         // 포구
+    [SerializeField] private Transform firePoint;           // 발사 위치
+    [SerializeField] private Projectile projectilePrefab;   // 투사체 프리팹
 
     protected override void Attack()
     {
@@ -17,14 +19,10 @@ public class BasicCannon : CannonBase
         // 즉시 회전
         barrelPivot.up = direction.normalized;
 
-        // 나중에 투사체 생성
+        // 투사체 생성 나중에 풀링
+        Projectile projectile = Instantiate(projectilePrefab, firePoint.position, Quaternion.identity);
 
-        // 테스트용
-        Debug.DrawRay(
-            firePoint.position,
-            barrelPivot.up * 20f,
-            Color.red,
-            AttackInterval
-        );
+        // 투사체 초기화
+        projectile.Initialize(Grid, barrelPivot.up, Damage, ProjectileSpeed);
     }
 }
