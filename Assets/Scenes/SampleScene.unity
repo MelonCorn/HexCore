@@ -130,7 +130,7 @@ GameObject:
   - component: {fileID: 340290897}
   - component: {fileID: 340290896}
   m_Layer: 0
-  m_Name: GameManager
+  m_Name: HexGridGenerator
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -412,6 +412,59 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &624947399
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 624947401}
+  - component: {fileID: 624947400}
+  m_Layer: 0
+  m_Name: HexCollisionTester
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &624947400
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 624947399}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2bf66b97fcc959428eccff5571c5833, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HexCollisionTester
+  grid: {fileID: 340290896}
+  damageCoordinate: {x: 2, y: 0}
+  damage: 25
+  autoDamage: 0
+  damageInterval: 1
+  castStart: {x: 0, y: 0}
+  castEnd: {x: 5, y: 0}
+  castRadius: 0.1
+  livePreview: 1
+--- !u!4 &624947401
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 624947399}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2011135392
 GameObject:
   m_ObjectHideFlags: 0
@@ -514,3 +567,4 @@ SceneRoots:
   - {fileID: 340290897}
   - {fileID: 2088024769}
   - {fileID: 2011135394}
+  - {fileID: 624947401}

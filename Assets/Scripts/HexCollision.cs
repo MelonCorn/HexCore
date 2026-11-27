@@ -195,4 +195,60 @@ public static class HexCollision
         normal = Vector2.zero;
         return false;
     }
+
+
+    // 충돌 거리 가장 짧은 타일 반환
+    public static bool TryCast(HexGridGenerator grid, Vector2 start, Vector2 end, float radius, List<HexTile> candidates, out HexHit hit)
+    {
+        hit = default;
+
+        // 충돌 후보 수집 단계
+        CollectCandidates(grid, start, end, radius, candidates);
+
+        // 후보 없으면
+        if (candidates.Count == 0)
+            return false;
+
+        // 방향
+        Vector2 direction = (end - start).normalized;
+
+        // 가장 가까운 거리
+        float closestDistance = float.PositiveInfinity;
+
+        // 충돌 여부 판정이랑 계산
+        foreach (HexTile tile in candidates)
+        {
+            // 타일 null이거나 파괴된 상태면 통과
+            if (tile == null || tile.IsDestroyed)
+                continue;
+
+            // 논리좌표를 실제 좌표로
+            Vector2 center = HexUtil.ToLocalPosition(tile.Coordinate);
+
+            // 
+            if (!TrySweepHex(start, end, radius, center, out float distance, out Vector2 normal))
+                continue;
+
+            // 가장 가까운 충돌만 저장
+            if (distance >= closestDistance)
+                continue;
+
+            // 가장 가까운 거리 갱신
+            closestDistance = distance;
+
+            // 충돌 시 투사체 위치 = 시작 위치 + 충돌 방향으로 이동한 충돌 거리
+            Vector2 hitCenter = start + direction * distance;
+
+            hit = new HexHit
+            {
+                Tile = tile,
+                Center = hitCenter,
+                Point = hitCenter - normal * radius,
+                Normal = normal,
+                Distance = distance
+            };
+        }
+
+        return hit.Tile != null;
+    }
 }
