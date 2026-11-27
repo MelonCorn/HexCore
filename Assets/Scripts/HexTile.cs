@@ -7,7 +7,7 @@ public class HexTile : MonoBehaviour
 
     public double MaxHealth { get; private set; }                   // 체력
     public double CurrentHealth { get; private set; }               // 현재 체력
-    public double GoldReward { get; private set; }                  // 보상
+    public double ShardReward { get; private set; }                  // 보상
 
     public bool IsDestroyed => CurrentHealth <= 0;                  // 파괴 여부
     public float HealthRatio => (float)(CurrentHealth / MaxHealth); // 체력 비율
@@ -15,12 +15,12 @@ public class HexTile : MonoBehaviour
     public event Action<HexTile> OnDestroyed;                       // 파괴 이벤트
 
     // 타일 초기화 (좌표, 체력, 보상)
-    public void Initialize(Vector2Int coordinate, double health, double goldReward)
+    public void Initialize(Vector2Int coordinate, double health, double shardReward)
     {
         Coordinate = coordinate;
         MaxHealth = health;
         CurrentHealth = health;
-        GoldReward = goldReward;
+        ShardReward = shardReward;
     }
 
 

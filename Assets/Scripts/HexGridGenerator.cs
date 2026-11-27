@@ -1,5 +1,6 @@
 ﻿
 using System.Collections.Generic;
+using System;
 using UnityEngine;
 
 
@@ -19,6 +20,8 @@ public class HexGridGenerator : MonoBehaviour
     [Header("카메라 세팅")]
     [SerializeField] private Camera targetCamera;                       // 조절 카메라
     [SerializeField, Min(0f)] private float cameraPadding = 0.3f;       // 카메라 패딩
+
+    public event Action<HexTile> OnTileDestroyed;                       // 타일 파괴 이벤트
 
     private void Start()
     {
@@ -91,7 +94,7 @@ public class HexGridGenerator : MonoBehaviour
         if (_tiles.Count == 0)
             return false;
 
-        int index = Random.Range(0, _tiles.Count);
+        int index = UnityEngine.Random.Range(0, _tiles.Count);
 
         foreach (HexTile candidate in _tiles.Values)
         {
@@ -126,7 +129,11 @@ public class HexGridGenerator : MonoBehaviour
         tile.OnDestroyed -= HandleTileDestroyed;
 
         // 타일 목록에거 제거
-        _tiles.Remove(tile.Coordinate);
+        if (_tiles.Remove(tile.Coordinate) == true)
+        {
+            // 타일 파괴 이벤트
+            OnTileDestroyed?.Invoke(tile);
+        }
 
         Debug.Log($"남은 타일 : {_tiles.Count}");
     }

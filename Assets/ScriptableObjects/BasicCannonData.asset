@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: BasicCannonData
   m_EditorClassIdentifier: Assembly-CSharp::CannonDataSO
   cannonName: BasicCannon
-  baseDamage: 10
+  baseDamage: 100
   baseAttackInterval: 1
+  baseProjectileSpeed: 50
   purchaseCost: 0
   icon: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
