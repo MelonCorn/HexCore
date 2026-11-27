@@ -156,33 +156,5 @@ public class HexGridGenerator : MonoBehaviour
 
         targetCamera.transform.position = position;
     }
-
-
-
-    [ContextMenu("Coordinate Conversion")]
-    private void TestCoordinateConversion()
-    {
-        int failedCount = 0;
-
-        foreach (Vector2Int coord in _tiles.Keys)
-        {
-            Vector2 localPosition =
-                HexUtil.ToLocalPosition(coord);
-
-            Vector2Int result =
-                HexUtil.LocalToHex(localPosition);
-
-            if (coord != result)
-            {
-                failedCount++;
-
-                Debug.LogError($"변환 실패 : {coord} -> {result}");
-            }
-        }
-
-        Debug.Log(
-            $"테스트 성공: 타일 {_tiles.Count} 개, " +
-            $"변환 실패 : {failedCount} 개");
-    }
 }
 
