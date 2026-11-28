@@ -14,6 +14,20 @@ public class HexTile : MonoBehaviour
 
     public event Action<HexTile> OnDestroyed;                       // 파괴 이벤트
 
+
+
+    // 생성 연출용
+    private Vector3 _spawnBasePosition;     // 스폰 위치
+    private Color _spawnBaseColor;          // 스폰 색상
+    private SpriteRenderer _spriteRenderer;
+
+
+
+    private void Awake()
+    {
+        _spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+    }
+
     // 타일 초기화 (좌표, 체력, 보상)
     public void Initialize(Vector2Int coordinate, double health, double shardReward)
     {
@@ -46,5 +60,30 @@ public class HexTile : MonoBehaviour
 
         // 테스트 즉시 파괴
         Destroy(gameObject);
+    }
+
+
+    // 스폰 시작
+    public void BeginSpawn(float height)
+    {
+        _spawnBasePosition = _spriteRenderer.transform.localPosition;
+
+        _spawnBaseColor = _spriteRenderer.color;
+
+        SetSpawnProgress(0f, height);
+    }
+
+    public void SetSpawnProgress(float progress, float height)
+    {
+        progress = Mathf.Clamp01(progress);
+
+        float t = 1f - Mathf.Pow(1f - progress, 3f);
+
+        _spriteRenderer.transform.localPosition = _spawnBasePosition + Vector3.up * (height * (1f - t));
+
+        Color color = _spawnBaseColor;
+        color.a *= t;
+
+        _spriteRenderer.color = color;
     }
 }

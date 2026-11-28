@@ -14,6 +14,17 @@ public class HexGridGenerator : MonoBehaviour
 
     public int TileCount => _tiles.Count;                               // 타일 수
 
+    [Header("생성 애니메이션 설정")]
+    [SerializeField] private float totalSpawnDuration = 1.5f;           // 총 연출 시간
+    [SerializeField] private float tileSpawnDuration = 0.25f;           // 타일 연출 시간
+    [SerializeField] private float tileSpawnHeight = 0.4f;              // 생성 높이
+
+    // 링 단위
+    private class SpawnRing
+    {
+        public List<HexTile> Tiles;
+        public float StartTime;
+    }
 
 
     [Header("카메라 세팅")]
@@ -21,7 +32,6 @@ public class HexGridGenerator : MonoBehaviour
     [SerializeField, Min(0f)] private float cameraPadding = 0.3f;       // 카메라 패딩
 
     public event Action<HexTile> OnTileDestroyed;                       // 타일 파괴 이벤트
-
 
 
     public bool IsReady { get; private set; }           // 생성 상태
@@ -49,22 +59,56 @@ public class HexGridGenerator : MonoBehaviour
         // 그리드 청소
         ClearGrid();
 
-        for (int ring = 2; ring <= mapRadius; ring++)
+
+        List<SpawnRing> activeRings = new();
+
+        int nextRing = 2;
+        float elapsed = 0f;
+        float nextRingTime = 0f;
+
+        int ringCount = mapRadius - 1;
+
+        // 링 생성 간격
+        float ringSpawnInterval = ringCount > 1
+            ? Mathf.Max(0f, totalSpawnDuration - tileSpawnDuration) / (ringCount - 1)
+            : 0f;
+
+        // 링 생성
+        while (nextRing <= mapRadius || activeRings.Count > 0)
         {
-            Vector2Int coord = new Vector2Int(0, -ring);
-
-            for (int direction = 0; direction < 6; direction++)
+            // 새로운 링 생성
+            if (nextRing <= mapRadius && elapsed >= nextRingTime)
             {
-                for (int step = 0; step < ring; step++)
+                activeRings.Add(new SpawnRing
                 {
-                    CreateTile(coord, tileHp, shardReward);
+                    Tiles = CreateRing(nextRing, tileHp, shardReward),
+                    StartTime = elapsed
+                });
 
-                    coord = HexUtil.GetNeighbor(coord, direction);
-                }
+                nextRing++;
+                nextRingTime += ringSpawnInterval;
             }
 
-            if (ring < mapRadius)
-                yield return null;
+            // 등장 중인 링 연출 갱신
+            for (int i = activeRings.Count - 1; i >= 0; i--)
+            {
+                SpawnRing ring = activeRings[i];
+
+                // 링의 연출 진행도
+                float progress = Mathf.Clamp01((elapsed - ring.StartTime) / tileSpawnDuration);
+
+                // 생성 연출 진행도 갱신
+                foreach (HexTile tile in ring.Tiles)
+                    tile.SetSpawnProgress(progress, tileSpawnHeight);
+
+                // 연출 완료 링 제거
+                if (progress >= 1f)
+                    activeRings.RemoveAt(i);
+            }
+
+            yield return null;
+
+            elapsed += Time.deltaTime;
         }
 
         IsReady = true;
@@ -72,7 +116,7 @@ public class HexGridGenerator : MonoBehaviour
 
 
     // 타일 생성
-    private void CreateTile(Vector2Int coord, double hp, double reward)
+    private HexTile CreateTile(Vector2Int coord, double hp, double reward)
     {
         HexTile tile = Instantiate(hexPrefab, transform);
 
@@ -83,6 +127,34 @@ public class HexGridGenerator : MonoBehaviour
         tile.OnDestroyed += HandleTileDestroyed;
 
         _tiles.Add(coord, tile);
+
+        return tile;
+    }
+
+    // 링 생성
+    private List<HexTile> CreateRing(int ring, double tileHp, double shardReward)
+    {
+        List<HexTile> tiles = new(ring * 6);
+
+        Vector2Int coord = new(0, -ring);
+
+        for (int direction = 0; direction < 6; direction++)
+        {
+            for (int step = 0; step < ring; step++)
+            {
+                HexTile tile = CreateTile(
+                    coord, tileHp, shardReward
+                );
+
+                tile.BeginSpawn(tileSpawnHeight);
+
+                tiles.Add(tile);
+
+                coord = HexUtil.GetNeighbor(coord, direction);
+            }
+        }
+
+        return tiles;
     }
 
     // 그리드 청소
