@@ -32,7 +32,7 @@ public class StageManager : MonoBehaviour
 
             OnStageChanged?.Invoke(Stage);
 
-            //yield return grid.GenerateGrid(radius, health, reward);
+            yield return grid.GenerateGrid(radius, health, reward);
 
             yield return new WaitUntil(
                 () => grid.TileCount == 0

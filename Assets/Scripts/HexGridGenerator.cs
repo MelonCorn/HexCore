@@ -1,5 +1,6 @@
 ﻿
 using System.Collections.Generic;
+using System.Collections;
 using System;
 using UnityEngine;
 
@@ -23,52 +24,80 @@ public class HexGridGenerator : MonoBehaviour
 
     public event Action<HexTile> OnTileDestroyed;                       // 타일 파괴 이벤트
 
+
+
+    public bool IsReady { get; private set; }           // 생성 상태
+    public int GenerationId { get; private set; }       // 그리드 ID
+    public int MapRadius { get; private set; }          // 맵 반지름
+
+
+
     private void Start()
     {   
-        //GenerateGrid();      // 그리드 생성
-        //FitCamera();         // 카메라 조절
-
-
-        Debug.Log($"전체 타일 개수: {TileCount}");
-
-        Vector2Int coord = new(1, 0);
-
-        foreach (HexTile tile in GetNeighbors(coord))
-        {
-            Debug.Log($"인접한 타일: {tile.Coordinate}");
-        }
     }
 
 
 
     // 그리드 생성
-    public void GenerateGrid(int mapRadius, double tileHp, double shardReward)
+    public IEnumerator GenerateGrid(int mapRadius, double tileHp, double shardReward)
     {
-        for (int q = -mapRadius; q <= mapRadius; q++)
+        IsReady = false;
+        GenerationId++;
+        MapRadius = mapRadius;
+
+        // 카메라 설정
+        FitCamera();
+
+        // 그리드 청소
+        ClearGrid();
+
+        for (int ring = 2; ring <= mapRadius; ring++)
         {
-            for (int r = -mapRadius; r <= mapRadius; r++)
+            Vector2Int coord = new Vector2Int(0, -ring);
+
+            for (int direction = 0; direction < 6; direction++)
             {
-                Vector2Int coord = new(q, r);
+                for (int step = 0; step < ring; step++)
+                {
+                    CreateTile(coord, tileHp, shardReward);
 
-                int distance = HexUtil.Distance(Vector2Int.zero, coord);
-
-                // 중앙쪽 비우기
-                if (distance <= CoreRadius || distance > mapRadius)
-                    continue;
-
-                HexTile tile = Instantiate(hexPrefab, transform);
-
-                tile.transform.localPosition = HexUtil.ToLocalPosition(coord);
-
-                tile.name = $"Hex ({q}, {r})";
-
-                tile.Initialize(coord, tileHp, shardReward);
-
-                tile.OnDestroyed += HandleTileDestroyed;
-
-                _tiles.Add(coord, tile);
+                    coord = HexUtil.GetNeighbor(coord, direction);
+                }
             }
+
+            if (ring < mapRadius)
+                yield return null;
         }
+
+        IsReady = true;
+    }
+
+
+    // 타일 생성
+    private void CreateTile(Vector2Int coord, double hp, double reward)
+    {
+        HexTile tile = Instantiate(hexPrefab, transform);
+
+        tile.transform.localPosition = HexUtil.ToLocalPosition(coord);
+
+        tile.Initialize(coord, hp, reward);
+
+        tile.OnDestroyed += HandleTileDestroyed;
+
+        _tiles.Add(coord, tile);
+    }
+
+    // 그리드 청소
+    private void ClearGrid()
+    {
+        foreach (HexTile tile in _tiles.Values)
+        {
+            tile.OnDestroyed -= HandleTileDestroyed;
+
+            Destroy(tile.gameObject);
+        }
+
+        _tiles.Clear();
     }
 
     // 월드 좌표 역변환

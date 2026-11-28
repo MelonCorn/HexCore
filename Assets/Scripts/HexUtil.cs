@@ -111,8 +111,7 @@ public static class HexUtil
     }
 
     // 인접 좌표
-    public static Vector2Int GetNeighbor(
-        Vector2Int coord, int direction)
+    public static Vector2Int GetNeighbor(Vector2Int coord, int direction)
     {
         return coord + Directions[direction];
     }
