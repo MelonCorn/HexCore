@@ -15,6 +15,7 @@ public class Projectile : MonoBehaviour
     private double _damage;
     private float _speed;
     private float _elapsedTime;
+    private int _generationId;
 
     private bool _isInitialized;
 
@@ -30,8 +31,9 @@ public class Projectile : MonoBehaviour
 
         _damage = damage;
         _speed = speed;
-
         _elapsedTime = 0f;
+
+        _generationId = grid.GenerationId;
 
         ApplyVisualSize();
 
@@ -42,6 +44,12 @@ public class Projectile : MonoBehaviour
     {
         if (_isInitialized == false)
             return;
+        
+        if (_grid.IsReady == false || _generationId != _grid.GenerationId)
+        {
+            Despawn();
+            return;
+        }
 
         _elapsedTime += Time.deltaTime;
 

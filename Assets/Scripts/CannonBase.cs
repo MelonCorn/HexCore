@@ -25,7 +25,7 @@ public abstract class CannonBase : MonoBehaviour
 
     protected virtual void Update()
     {
-        if (Grid == null || Grid.TileCount == 0)
+        if (Grid == null || Grid.IsReady == false || Grid.TileCount == 0)
             return;
 
         _attackTimer += Time.deltaTime;
