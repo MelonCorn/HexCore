@@ -24,9 +24,9 @@ public class HexGridGenerator : MonoBehaviour
     public event Action<HexTile> OnTileDestroyed;                       // 타일 파괴 이벤트
 
     private void Start()
-    {
-        GenerateGrid();      // 그리드 생성
-        FitCamera();         // 카메라 조절
+    {   
+        //GenerateGrid();      // 그리드 생성
+        //FitCamera();         // 카메라 조절
 
 
         Debug.Log($"전체 타일 개수: {TileCount}");
@@ -42,7 +42,7 @@ public class HexGridGenerator : MonoBehaviour
 
 
     // 그리드 생성
-    private void GenerateGrid()
+    public void GenerateGrid(int mapRadius, double tileHp, double shardReward)
     {
         for (int q = -mapRadius; q <= mapRadius; q++)
         {
@@ -62,7 +62,7 @@ public class HexGridGenerator : MonoBehaviour
 
                 tile.name = $"Hex ({q}, {r})";
 
-                tile.Initialize(coord, 100, 10);
+                tile.Initialize(coord, tileHp, shardReward);
 
                 tile.OnDestroyed += HandleTileDestroyed;
 
