@@ -6,6 +6,17 @@ public abstract class CannonBase : MonoBehaviour
 
 
 
+    protected HexGridGenerator Grid { get; private set; }   // 그리드 생성기
+
+    public double Damage { get; private set; }              // 대미지
+    public float AttackInterval { get; private set; }       // 발사 간격
+    public float ProjectileSpeed { get; private set; }      // 투사체 속도
+
+    private float _attackTimer;                             // 타이머
+
+
+
+
     [Header("조준 설정")]
     [SerializeField] protected Transform barrelPivot;
     [SerializeField] protected Transform firePoint;           // 발사 위치
@@ -22,22 +33,7 @@ public abstract class CannonBase : MonoBehaviour
     private float _rotationElapsed;             // 현재 회전 경과
     private float _rotationDuration;            // 회전 시간
 
-
-
-
-
-    protected HexGridGenerator Grid { get; private set; }   // 그리드 생성기
-
-    public double Damage { get; private set; }              // 대미지
-    public float AttackInterval { get; private set; }       // 발사 간격
-    public float ProjectileSpeed { get; private set; }      // 투사체 속도
-
-    private float _attackTimer;                             // 타이머
-
-
-
-
-
+    protected virtual float CurrentAttackInterval => AttackInterval;
 
 
     // 초기화
@@ -65,7 +61,7 @@ public abstract class CannonBase : MonoBehaviour
 
         bool isPrepared = PrepareAttack();
 
-        if (_attackTimer >= AttackInterval && isPrepared)
+        if (_attackTimer >= CurrentAttackInterval && isPrepared)
         {
             _attackTimer = 0f;
             Attack();
@@ -90,7 +86,7 @@ public abstract class CannonBase : MonoBehaviour
 
         _rotationElapsed = 0f;
 
-        _rotationDuration = Mathf.Max(0.001f, AttackInterval * rotationTimeRatio);
+        _rotationDuration = Mathf.Max(0.001f, CurrentAttackInterval * rotationTimeRatio);
 
         return true;
     }

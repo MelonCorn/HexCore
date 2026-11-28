@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-public class BasicCannon : CannonBase
+public class ProjectileCannon : CannonBase
 {
     [SerializeField] private Projectile projectilePrefab;   // 투사체 프리팹
 
