@@ -30,6 +30,8 @@ public class HexGridGenerator : MonoBehaviour
     [Header("카메라 세팅")]
     [SerializeField] private Camera targetCamera;                       // 조절 카메라
     [SerializeField, Min(0f)] private float cameraPadding = 0.3f;       // 카메라 패딩
+    private float _startCameraSize;                                     // 시작 카메라 사이즈
+    private float _targetCameraSize;                                    // 목표 카메라 사이즈
 
     public event Action<HexTile> OnTileDestroyed;                       // 타일 파괴 이벤트
 
@@ -53,12 +55,11 @@ public class HexGridGenerator : MonoBehaviour
         GenerationId++;
         MapRadius = mapRadius;
 
-        // 카메라 설정
-        FitCamera();
-
         // 그리드 청소
         ClearGrid();
 
+        // 카메라 설정 시작
+        StartCameraFit();
 
         List<SpawnRing> activeRings = new();
 
@@ -106,10 +107,16 @@ public class HexGridGenerator : MonoBehaviour
                     activeRings.RemoveAt(i);
             }
 
+            // 카메라 연출 갱신
+            UpdateCameraFit(elapsed / totalSpawnDuration);
+
             yield return null;
 
             elapsed += Time.deltaTime;
         }
+
+        // 갱신 완료
+        UpdateCameraFit(1f);
 
         IsReady = true;
     }
@@ -238,29 +245,36 @@ public class HexGridGenerator : MonoBehaviour
     }
 
 
-    // 맵 다 들어오도록 카메라 조절
-    private void FitCamera()
+    // 카메라 사이즈 계산
+    private void StartCameraFit()
     {
         if (targetCamera == null)
             return;
 
-        float halfWidth = Mathf.Sqrt(3f)
-                          * HexUtil.TileRadius
-                          * (MapRadius + 0.5f);
+        float halfWidth = Mathf.Sqrt(3f) * HexUtil.TileRadius * (MapRadius + 0.5f);
 
-        float halfHeight = HexUtil.TileRadius
-                           * (1.5f * MapRadius + 1f);
+        float halfHeight = HexUtil.TileRadius * (1.5f * MapRadius + 1f);
 
         float widthSize = (halfWidth + cameraPadding) / targetCamera.aspect;
 
         float heightSize = halfHeight + cameraPadding;
 
-        targetCamera.orthographicSize = Mathf.Max(widthSize, heightSize);
+        _startCameraSize = targetCamera.orthographicSize;
+        _targetCameraSize = Mathf.Max(widthSize, heightSize);
 
         Vector3 position = transform.position;
         position.z = targetCamera.transform.position.z;
 
         targetCamera.transform.position = position;
+    }
+
+    // 카메라 사이즈 보간 갱신
+    private void UpdateCameraFit(float progress)
+    {
+        if (targetCamera == null)
+            return;
+
+        targetCamera.orthographicSize = Mathf.SmoothStep(_startCameraSize, _targetCameraSize, Mathf.Clamp01(progress));
     }
 }
 

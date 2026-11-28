@@ -24,7 +24,7 @@ public class StageManager : MonoBehaviour
     {
         while (true)
         {
-            int radius = Mathf.Min(startRadius + Stage - 1, maxRadius);
+            int radius = CalculateMapRadius();
 
             double health = baseHealth * Math.Pow(healthMultiplier, Stage - 1);
 
@@ -40,5 +40,14 @@ public class StageManager : MonoBehaviour
 
             Stage++;
         }
+    }
+
+    // 맵 크기 계산
+    // 반지름 50에서 클리어 시 다시 5부터
+    private int CalculateMapRadius()
+    {
+        int range = maxRadius - startRadius + 1;
+
+        return startRadius + (Stage - 1) % range;
     }
 }

@@ -149,9 +149,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HexGridGenerator
   hexPrefab: {fileID: -7529731802444804131, guid: 56f28ee0037ddea43a684128a28600f1, type: 3}
-  mapRadius: 50
+  totalSpawnDuration: 1.2
+  tileSpawnDuration: 0.3
+  tileSpawnHeight: 0.75
   targetCamera: {fileID: 519420031}
-  cameraPadding: 5
+  cameraPadding: 1
 --- !u!4 &340290897
 Transform:
   m_ObjectHideFlags: 0
@@ -1274,7 +1276,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StageManager
   grid: {fileID: 340290896}
-  startRadius: 5
+  startRadius: 4
   maxRadius: 50
   baseHealth: 100
   healthMultiplier: 1.15
@@ -1288,6 +1290,6 @@ SceneRoots:
   - {fileID: 619394802}
   - {fileID: 519420032}
   - {fileID: 2099945613}
-  - {fileID: 340290897}
   - {fileID: 649312711}
   - {fileID: 1063433123}
+  - {fileID: 340290897}
