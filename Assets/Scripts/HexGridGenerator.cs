@@ -13,6 +13,7 @@ public class HexGridGenerator : MonoBehaviour
     private readonly Dictionary<Vector2Int, HexTile> _tiles = new();    // 전체 타일 목록
 
     public int TileCount => _tiles.Count;                               // 타일 수
+    private int _nearestRing = 2;                                       // 가장 가까운 링
 
     [Header("생성 애니메이션 설정")]
     [SerializeField] private float totalSpawnDuration = 1.5f;           // 총 연출 시간
@@ -54,6 +55,7 @@ public class HexGridGenerator : MonoBehaviour
         IsReady = false;
         GenerationId++;
         MapRadius = mapRadius;
+        _nearestRing = 2;
 
         // 그리드 청소
         ClearGrid();
@@ -209,6 +211,44 @@ public class HexGridGenerator : MonoBehaviour
                 tile = candidate;
                 return true;
             }
+        }
+
+        return false;
+    }
+
+    // 가장 가까운 링에서 랜덤 타일
+    public bool TryGetRandomTileInNearestRing(out HexTile target)
+    {
+        target = null;
+
+        if (IsReady == false || _tiles.Count == 0)
+            return false;
+
+        while (_nearestRing <= MapRadius)
+        {
+            int candidateCount = 0;
+            Vector2Int coord = new(0, -_nearestRing);
+
+            for (int direction = 0; direction < 6; direction++)
+            {
+                for (int step = 0; step < _nearestRing; step++)
+                {
+                    if (_tiles.TryGetValue(coord, out HexTile tile) && tile != null && tile.IsDestroyed == false)
+                    {
+                        candidateCount++;
+
+                        if (UnityEngine.Random.Range(0, candidateCount) == 0)
+                            target = tile;
+                    }
+
+                    coord = HexUtil.GetNeighbor(coord, direction);
+                }
+            }
+
+            if (target != null)
+                return true;
+
+            _nearestRing++;
         }
 
         return false;

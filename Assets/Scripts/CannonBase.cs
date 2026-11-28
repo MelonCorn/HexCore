@@ -72,7 +72,7 @@ public abstract class CannonBase : MonoBehaviour
     // 새 타겟 설정 시도
     private bool TrySetNewTarget()
     {
-        if (Grid.TryGetRandomTile(out _target) == false)
+        if (TryFindTarget(out _target) == false)
             return false;
 
         _targetGenerationId = Grid.GenerationId;
@@ -89,6 +89,23 @@ public abstract class CannonBase : MonoBehaviour
         _rotationDuration = Mathf.Max(0.001f, CurrentAttackInterval * rotationTimeRatio);
 
         return true;
+    }
+
+    // 새 타겟 탐색 시도
+    private bool TryFindTarget(out HexTile target)
+    {
+        switch (data.targetingType)
+        {
+            case TargetingType.NearestRing: // 가까운 링
+                return Grid.TryGetRandomTileInNearestRing(out target);
+
+            case TargetingType.Random:      // 랜덤
+                return Grid.TryGetRandomTile(out target);
+
+            default:
+                target = null;
+                return false;
+        }
     }
 
 
