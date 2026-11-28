@@ -7,10 +7,8 @@ using UnityEngine;
 
 public class HexGridGenerator : MonoBehaviour
 {
-    [Header("그리드 세팅")]
+    [Header("육각 프리팹")]
     [SerializeField] private HexTile hexPrefab;                         // 헥스 프리팹
-    [SerializeField, Min(1)] private int mapRadius = 3;                 // 맵 반지름
-    private const int CoreRadius = 1;                                   // 중앙 대포용 공간
 
     private readonly Dictionary<Vector2Int, HexTile> _tiles = new();    // 전체 타일 목록
 
@@ -176,10 +174,10 @@ public class HexGridGenerator : MonoBehaviour
 
         float halfWidth = Mathf.Sqrt(3f)
                           * HexUtil.TileRadius
-                          * (mapRadius + 0.5f);
+                          * (MapRadius + 0.5f);
 
         float halfHeight = HexUtil.TileRadius
-                           * (1.5f * mapRadius + 1f);
+                           * (1.5f * MapRadius + 1f);
 
         float widthSize = (halfWidth + cameraPadding) / targetCamera.aspect;
 
