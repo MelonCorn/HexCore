@@ -4,6 +4,28 @@ public abstract class CannonBase : MonoBehaviour
 {
     [SerializeField] private CannonDataSO data;             // 대포 데이터
 
+
+
+    [Header("조준 설정")]
+    [SerializeField] protected Transform barrelPivot;
+    [SerializeField] protected Transform firePoint;           // 발사 위치
+
+    [SerializeField, Range(0.1f, 1f)]
+    private float rotationTimeRatio = 0.8f;     // 회전 완료 시간 비율
+
+    private HexTile _target;                    // 목표 타일
+    private int _targetGenerationId;            // 목표 타일의 GenID
+
+    private Quaternion _startRotation;          // 시작 회전값
+    private Quaternion _targetRotation;         // 목표 회전값
+
+    private float _rotationElapsed;             // 현재 회전 경과
+    private float _rotationDuration;            // 회전 시간
+
+
+
+
+
     protected HexGridGenerator Grid { get; private set; }   // 그리드 생성기
 
     public double Damage { get; private set; }              // 대미지
@@ -11,6 +33,12 @@ public abstract class CannonBase : MonoBehaviour
     public float ProjectileSpeed { get; private set; }      // 투사체 속도
 
     private float _attackTimer;                             // 타이머
+
+
+
+
+
+
 
     // 초기화
     public void Initialize(HexGridGenerator grid)
@@ -23,19 +51,74 @@ public abstract class CannonBase : MonoBehaviour
         _attackTimer = 0f;
     }
 
+
     protected virtual void Update()
     {
+        // 하나라도 아니면 공격 중지
         if (Grid == null || Grid.IsReady == false || Grid.TileCount == 0)
+        {
+            _attackTimer = 0f;
             return;
+        }
 
         _attackTimer += Time.deltaTime;
 
-        if (_attackTimer >= AttackInterval)
+        bool isPrepared = PrepareAttack();
+
+        if (_attackTimer >= AttackInterval && isPrepared)
         {
             _attackTimer = 0f;
             Attack();
         }
     }
+
+
+    // 새 타겟 설정 시도
+    private bool TrySetNewTarget()
+    {
+        if (Grid.TryGetRandomTile(out _target) == false)
+            return false;
+
+        _targetGenerationId = Grid.GenerationId;
+
+        Vector2 direction = _target.transform.position - barrelPivot.position;
+
+        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg - 90f;
+
+        _startRotation = barrelPivot.rotation;
+        _targetRotation = Quaternion.Euler(0f, 0f, angle);
+
+        _rotationElapsed = 0f;
+
+        _rotationDuration = Mathf.Max(0.001f, AttackInterval * rotationTimeRatio);
+
+        return true;
+    }
+
+
+    // 발사 준비
+    private bool PrepareAttack()
+    {
+        if (_target == null || _target.IsDestroyed || _targetGenerationId != Grid.GenerationId)
+        {
+            if (TrySetNewTarget() == false)
+                return false;
+        }
+
+        if (_rotationElapsed >= _rotationDuration)
+            return true;
+
+        _rotationElapsed += Time.deltaTime;
+
+        float progress = Mathf.Clamp01(_rotationElapsed / _rotationDuration);
+
+        float t = Mathf.SmoothStep(0f, 1f, progress);
+
+        barrelPivot.rotation = Quaternion.Slerp(_startRotation, _targetRotation, t);
+
+        return progress >= 1f;
+    }
+
 
     // 발사
     protected abstract void Attack();
