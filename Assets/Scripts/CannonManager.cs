@@ -3,6 +3,7 @@
 public class CannonManager : MonoBehaviour
 {
     [SerializeField] private HexGridGenerator grid;
+    [SerializeField] private CannonUpgradeManager upgradeManager;
     [SerializeField] private CannonBase basicCannonPrefab;
 
     private void Start()
@@ -17,7 +18,10 @@ public class CannonManager : MonoBehaviour
     {
         CannonBase cannon = Instantiate(prefab, transform);
 
+        CannonUpgradeData upgradeData = upgradeManager.Register(cannon.Data);
+
         cannon.transform.localPosition = Vector3.zero;
-        cannon.Initialize(grid);
+
+        cannon.Initialize(grid, upgradeData);
     }
 }

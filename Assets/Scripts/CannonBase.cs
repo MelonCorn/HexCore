@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using System;
 
 public abstract class CannonBase : MonoBehaviour
 {
@@ -8,17 +9,24 @@ public abstract class CannonBase : MonoBehaviour
 
     protected HexGridGenerator Grid { get; private set; }   // 그리드 생성기
 
-    public double Damage { get; private set; }              // 대미지
-    public float AttackInterval { get; private set; }       // 발사 간격
-    public float ProjectileSpeed { get; private set; }      // 투사체 속도
+    public CannonDataSO Data => data;                       
 
-    private float _attackTimer;                             // 타이머
+    private CannonUpgradeData _upgradeData;                 // 업글 데이터
 
+
+    public double Damage => _upgradeData.GetValue(CannonUpgradeType.Damage);                                // 대미지
+
+    public float AttackInterval => (float)_upgradeData.GetValue(CannonUpgradeType.AttackRate);              // 발사속도
+
+    public float ProjectileSpeed => (float)_upgradeData.GetValue(CannonUpgradeType.ProjectileSpeed);        // 투사체 속도
+
+
+    private float _attackTimer;                             // 발사 타이머
 
 
 
     [Header("조준 설정")]
-    [SerializeField] protected Transform barrelPivot;
+    [SerializeField] protected Transform barrelPivot;         // 회전 중심
     [SerializeField] protected Transform firePoint;           // 발사 위치
 
     [SerializeField, Range(0.1f, 1f)]
@@ -37,13 +45,10 @@ public abstract class CannonBase : MonoBehaviour
 
 
     // 초기화
-    public void Initialize(HexGridGenerator grid)
+    public void Initialize(HexGridGenerator grid, CannonUpgradeData upgradeData)
     {
         Grid = grid;
-
-        Damage = data.baseDamage;
-        AttackInterval = data.baseAttackInterval;
-        ProjectileSpeed = data.baseProjectileSpeed;
+        _upgradeData = upgradeData;
         _attackTimer = 0f;
     }
 

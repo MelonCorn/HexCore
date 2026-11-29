@@ -1,9 +1,22 @@
-﻿using UnityEngine;
+﻿using System.Collections.Generic;
+using UnityEngine;
 
 public enum TargetingType
 {
-    NearestRing,
-    Random
+    NearestRing,            // 가까운 링
+    Random                  // 완전 랜덤
+}
+public enum CannonUpgradeType
+{
+    Damage,                 // 대미지
+    AttackRate,             // 발사속도
+    ProjectileSpeed,        // 투사체속도 
+    ExplosionRadius,        // 폭발범위
+}
+public enum UpgradeGrowthType
+{   
+    Add,                    // 고정수치
+    Multi                   // 배율
 }
 
 
@@ -14,10 +27,10 @@ public class CannonDataSO : ScriptableObject
 
     public TargetingType targetingType;     // 타게팅 타입
 
-    public double baseDamage = 10;          // 기본 피해
-    public float baseAttackInterval = 1f;   // 기본 공격 간격
-    public float baseProjectileSpeed = 8f;  // 투사체 기본 이동 속도
     public double purchaseCost;             // 가격
 
     public Sprite icon;                     // 아이콘
+
+    [Header("업그레이드 목록")]
+    public List<CannonUpgradeDef> upgrades = new();
 }
