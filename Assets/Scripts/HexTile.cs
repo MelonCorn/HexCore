@@ -54,9 +54,18 @@ public class HexTile : MonoBehaviour
         // 색상 설정
         UpdateHealthColor();
 
-        // 체력 변경 후 0 파괴 상태 체크
-        if (IsDestroyed)
-            Die();
+        if (CurrentHealth <= 0)
+        {
+            SoundManager.Instance.PlayTileDestroy();
+
+            // 체력 변경 후 0 파괴 상태 체크
+            if (IsDestroyed)
+                Die();
+        }
+        else
+        {
+            SoundManager.Instance.PlayTileHit();
+        }
     }
 
     private void Die()

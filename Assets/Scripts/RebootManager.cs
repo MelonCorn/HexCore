@@ -72,6 +72,8 @@ public class RebootManager : MonoBehaviour
             // 새로운 게임 시작
             cannonManager.SpawnBasicCannon();
             stageManager.StartNewRun();
+
+            SoundManager.Instance.PlayReboot();
         }
         finally
         {

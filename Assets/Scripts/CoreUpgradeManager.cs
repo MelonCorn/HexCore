@@ -56,6 +56,8 @@ public class CoreUpgradeManager : MonoBehaviour
 
         OnUpgraded?.Invoke(data, type);
 
+        SoundManager.Instance.PlayUpgrade();
+
         return true;
     }
 

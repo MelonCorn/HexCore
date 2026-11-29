@@ -74,7 +74,11 @@ public class CannonSlotUI : MonoBehaviour
     private void OnClicked()
     {
         if (cannonManager.IsOwned(cannonData) || cannonManager.TryPurchase(cannonData))
+        {
+            SoundManager.Instance.PlayUIClick();
+
             shopUI.SelectCannon(cannonData);
+        }
     }
 
     private void Purchased(CannonDataSO data)

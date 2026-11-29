@@ -25,6 +25,8 @@ public class StageManager : MonoBehaviour
     private void Start()
     {
         StartNewRun();
+
+        SoundManager.Instance.PlayStageClear();
     }
 
 
@@ -73,6 +75,8 @@ public class StageManager : MonoBehaviour
             );
 
             Stage++;
+
+            SoundManager.Instance.PlayStageClear();
         }
     }
 

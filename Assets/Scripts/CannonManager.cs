@@ -109,6 +109,8 @@ public class CannonManager : MonoBehaviour
         if (cost > 0 && currency.TrySpendShard(cost) == false)
             return false;
 
+        SoundManager.Instance.PlayPurchase();
+
         SpawnCannon(prefab);
 
         return true;

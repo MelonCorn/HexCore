@@ -52,6 +52,9 @@ public class CannonDataSO : ScriptableObject
     [Header("색상")]
     public Color cannonColor = Color.white;
 
+    [Header("발사효과음")]
+    public SoundData fireSound;
+
     [Header("조각 업그레이드 목록")]
     public List<CannonUpgradeDef> shardUpgrades = new();
 

@@ -19,6 +19,13 @@ MonoBehaviour:
   slotOrder: 1
   icon: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
   cannonColor: {r: 1, g: 0.29803923, b: 0.29803923, a: 1}
+  fireSound:
+    clips:
+    - {fileID: 8300000, guid: fabc59ec2435ba940b0234335be4bd06, type: 3}
+    - {fileID: 8300000, guid: ff78f763445de0247804893d0997709b, type: 3}
+    - {fileID: 8300000, guid: 723af06be79a18c4ab3950cb6a5d0291, type: 3}
+    volume: 0.3
+    cooldown: 0.1
   shardUpgrades:
   - type: 0
     baseValue: 25
