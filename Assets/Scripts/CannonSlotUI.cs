@@ -15,10 +15,8 @@ public class CannonSlotUI : MonoBehaviour
     private bool _isInitialized;
 
     [SerializeField] private Button button;
-    [SerializeField] private TextMeshProUGUI buttonText;
     [SerializeField] private TextMeshProUGUI priceText;
     [SerializeField] private Image cannonIcon;
-    [SerializeField] private Outline outline;
 
     public void Initialize(CannonDataSO data, CannonManager manager, CannonShopUI shopUI, CurrencyManager currency)
     {
@@ -93,8 +91,6 @@ public class CannonSlotUI : MonoBehaviour
     {
         bool isOwned = cannonManager.IsOwned(cannonData);
 
-        buttonText.text = cannonData.cannonName;
-
         priceText.gameObject.SetActive(!isOwned);
 
         if (isOwned == false)
@@ -106,9 +102,6 @@ public class CannonSlotUI : MonoBehaviour
     // 선택 여부
     public void SetSelected(bool isSelected)
     {
-        outline.enabled = isSelected;
-        outline.effectColor = cannonData.cannonColor;
-
         Color color = cannonData.cannonColor;
 
         if (isSelected == false)

@@ -10,6 +10,8 @@ public class CannonShopUI : MonoBehaviour
     [SerializeField] private Transform content;
     [SerializeField] private CannonSlotUI slotPrefab;
 
+    [SerializeField] private UpgradePanelSlide panelSlide;
+
     private readonly List<CannonSlotUI> _slots = new();
 
     private CannonDataSO _selectedCannon;
@@ -17,32 +19,6 @@ public class CannonShopUI : MonoBehaviour
     private void Start()
     {
         CreateSlots();
-
-        SelectBasicCannon();
-    }
-
-    private void OnEnable()
-    {
-        cannonManager.OnCannonPurchased += Purchased;
-    }
-
-    private void OnDisable()
-    {
-        cannonManager.OnCannonPurchased -= Purchased;
-    }
-
-    private void Purchased(CannonDataSO data)
-    {
-        if (data.slotOrder == 1)
-            SelectBasicCannon();
-    }
-
-    private void SelectBasicCannon()
-    {
-        CannonSlotUI slot = _slots.Find(slot => slot.Data.slotOrder == 1);
-
-        if (slot != null)
-            SelectCannon(slot.Data);
     }
 
     private void CreateSlots()
@@ -61,19 +37,42 @@ public class CannonShopUI : MonoBehaviour
 
     public void SelectCannon(CannonDataSO data)
     {
-        if (!cannonManager.IsOwned(data))
+        if (cannonManager.IsOwned(data) == false)
             return;
 
+        // 선택된 대포 다시 누르면 닫기
         if (_selectedCannon == data)
+        {
+            HideUpgradePanel();
             return;
+        }
 
-        _selectedCannon = data;
+        if (_selectedCannon != data)
+        {
+            _selectedCannon = data;
+
+            foreach (CannonSlotUI slot in _slots)
+            {
+                slot.SetSelected(slot.Data == data);
+            }
+
+            upgradeUI.Show(data);
+        }
+
+        panelSlide.Open();
+    }
+
+    // 패널 내리기
+    public void HideUpgradePanel()
+    {
+        // 선택 상태 초기화
+        _selectedCannon = null;
 
         foreach (CannonSlotUI slot in _slots)
         {
-            slot.SetSelected(slot.Data == data);
+            slot.SetSelected(false);
         }
 
-        upgradeUI.Show(data);
+        panelSlide.Close();
     }
 }

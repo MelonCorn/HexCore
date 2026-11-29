@@ -10,6 +10,8 @@ public class CannonUpgradeUI : MonoBehaviour
     [SerializeField] private Transform content;
     [SerializeField] private UpgradeItemUI itemPrefab;
 
+    [SerializeField] private TextMeshProUGUI cannonNameText;
+
     private CannonDataSO _selectedCannon;
 
     private readonly List<UpgradeItemUI> _items = new();
@@ -38,6 +40,8 @@ public class CannonUpgradeUI : MonoBehaviour
         ClearItems();
 
         _selectedCannon = cannonData;
+
+        cannonNameText.text = cannonData.cannonName;
 
         // 업그레이드별 항목 생성
         foreach (var def in cannonData.upgrades)
