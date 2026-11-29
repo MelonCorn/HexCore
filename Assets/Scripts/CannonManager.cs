@@ -22,16 +22,24 @@ public class CannonManager : MonoBehaviour
 
     public IReadOnlyList<CannonBase> CannonPrefabs => cannonPrefabs;
 
-
     private void Start()
+    {
+        SpawnBasicCannon();
+    }
+
+    // 기본 대포 생성
+    public void SpawnBasicCannon()
     {
         CannonBase prefab = cannonPrefabs.Find(cannon => cannon.Data.slotOrder == 1);
 
         if (prefab == null)
         {
-            Debug.LogError("기본 대포 찾지 못함");
+            Debug.LogError("기본 대포 찾을 수 없음");
             return;
         }
+
+        if (IsOwned(prefab.Data) == true)
+            return;
 
         SpawnCannon(prefab);
     }
@@ -116,5 +124,20 @@ public class CannonManager : MonoBehaviour
         }
 
         return false;
+    }
+
+
+
+    // 대포 정리
+    public void ClearCannons()
+    {
+        foreach (CannonBase cannon in _ownedCannons)
+        {
+            cannon.gameObject.SetActive(false);
+
+            Destroy(cannon.gameObject);
+        }
+
+        _ownedCannons.Clear();
     }
 }

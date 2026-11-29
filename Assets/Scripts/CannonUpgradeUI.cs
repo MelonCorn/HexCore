@@ -90,4 +90,12 @@ public class CannonUpgradeUI : MonoBehaviour
 
         _items.Clear();
     }
+
+    // 환생 후 리셋
+    public void ResetUI()
+    {
+        ClearItems();
+
+        _selectedCannon = null;
+    }
 }

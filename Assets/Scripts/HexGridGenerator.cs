@@ -316,5 +316,16 @@ public class HexGridGenerator : MonoBehaviour
 
         targetCamera.orthographicSize = Mathf.SmoothStep(_startCameraSize, _targetCameraSize, Mathf.Clamp01(progress));
     }
+
+
+    // 환생
+    public void ResetGrid()
+    {
+        IsReady = false;
+
+        GenerationId++;
+
+        ClearGrid();
+    }
 }
 

@@ -20,7 +20,39 @@ public class StageManager : MonoBehaviour
 
     public event Action<int> OnStageChanged;                    // 스테이지 변경 이벤트
 
-    private IEnumerator Start()
+    private Coroutine _stageCoroutine;
+
+    private void Start()
+    {
+        StartNewRun();
+    }
+
+
+    // 새 런 시작
+    public void StartNewRun()
+    {
+        if (_stageCoroutine != null)
+            return;
+
+        Stage = 1;
+
+        _stageCoroutine = StartCoroutine(StageLoop());
+    }
+
+    // 런 중단
+    public void StopRun()
+    {
+        if (_stageCoroutine != null)
+        {
+            StopCoroutine(_stageCoroutine);
+            _stageCoroutine = null;
+        }
+
+        grid.ResetGrid();
+    }
+
+    // 루프
+    private IEnumerator StageLoop()
     {
         while (true)
         {

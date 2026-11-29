@@ -75,4 +75,12 @@ public class CannonShopUI : MonoBehaviour
 
         panelSlide.Close();
     }
+
+    // 환생 후 리셋
+    public void ResetUI()
+    {
+        HideUpgradePanel();
+
+        upgradeUI.ResetUI();
+    }
 }

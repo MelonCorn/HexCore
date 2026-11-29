@@ -63,4 +63,11 @@ public class CannonUpgradeManager : MonoBehaviour
 
         return true;
     }
+
+
+    // 환생용 업그레이드 리셋
+    public void ResetUpgrades()
+    {
+        _upgradeDatas.Clear();
+    }
 }
