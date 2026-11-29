@@ -43,6 +43,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2189632439837834756}
   - component: {fileID: -5855949498572533795}
+  - component: {fileID: 5532263080298465297}
   m_Layer: 0
   m_Name: BasicCannon
   m_TagString: Untagged
@@ -80,11 +81,26 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BasicCannon
   data: {fileID: 11400000, guid: 93e24335c5c5c024eb18cb06dd2172a1, type: 2}
-  pivot: {fileID: 1986987291653838971}
-  rotationTimeRatio: 0.8
+  colorRenderers:
+  - {fileID: 9201193204754748400}
+  - {fileID: 5508280251725115502}
   barrelPivot: {fileID: 1986987291653838971}
   firePoint: {fileID: 6664659026173884275}
+  rotationTimeRatio: 0.8
   projectilePrefab: {fileID: 8559528607658644068, guid: 6da831ebe198d7d47a46129aa1815dbc, type: 3}
+--- !u!210 &5532263080298465297
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4104043683808720505}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_SortAtRoot: 0
+  m_Sort3DAs2D: 0
 --- !u!1 &5671213645606222866
 GameObject:
   m_ObjectHideFlags: 0
@@ -167,7 +183,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
-  m_Color: {r: 1, g: 0.2971698, b: 0.2971698, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -290,7 +306,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 1, g: 0.29803923, b: 0.29803923, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0

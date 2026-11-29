@@ -12,10 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 933c3cd44b86e734da848d179198117c, type: 3}
   m_Name: BasicCannonData
   m_EditorClassIdentifier: Assembly-CSharp::CannonDataSO
-  cannonName: BasicCannon
+  cannonName: Basic
   targetingType: 0
   purchaseCost: 0
+  slotOrder: 1
   icon: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
+  cannonColor: {r: 1, g: 0.29803923, b: 0.29803923, a: 1}
   upgrades:
   - type: 0
     baseValue: 25

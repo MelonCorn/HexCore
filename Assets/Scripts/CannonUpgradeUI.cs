@@ -7,7 +7,6 @@ public class CannonUpgradeUI : MonoBehaviour
     [SerializeField] private CannonUpgradeManager upgradeManager;
     [SerializeField] private CurrencyManager currency;
 
-    [SerializeField] private TextMeshProUGUI cannonNameText;
     [SerializeField] private Transform content;
     [SerializeField] private UpgradeItemUI itemPrefab;
 
@@ -39,9 +38,6 @@ public class CannonUpgradeUI : MonoBehaviour
         ClearItems();
 
         _selectedCannon = cannonData;
-
-        // 업글 이름
-        cannonNameText.text = cannonData.cannonName;
 
         // 업그레이드별 항목 생성
         foreach (var def in cannonData.upgrades)

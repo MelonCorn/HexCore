@@ -10,6 +10,7 @@ public class UpgradeItemUI : MonoBehaviour
     [SerializeField] private TextMeshProUGUI costText;
 
     [SerializeField] private Button upgradeButton;
+    [SerializeField] private Image upgradeImage;
 
     private CannonDataSO _cannonData;
     private CannonUpgradeData _upgradeData;
@@ -17,6 +18,11 @@ public class UpgradeItemUI : MonoBehaviour
     private CurrencyManager _currency;
 
     private CannonUpgradeType _type;
+
+    private void Awake()
+    {
+        upgradeButton.interactable = false;
+    }
 
     public void Initialize(CannonDataSO cannonData, CannonUpgradeData upgradeData, CannonUpgradeDef definition, CannonUpgradeManager upgradeManager, CurrencyManager currency)
     {
@@ -28,6 +34,8 @@ public class UpgradeItemUI : MonoBehaviour
         _type = definition.type;
 
         nameText.text = _type.ToString();
+
+        upgradeImage.color = cannonData.cannonColor;
 
         upgradeButton.onClick.AddListener(OnUpgradeClicked);
 

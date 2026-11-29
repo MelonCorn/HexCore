@@ -3,7 +3,8 @@ using UnityEngine;
 
 public class Projectile : MonoBehaviour
 {
-    [SerializeField] private Transform visual;          // 비주얼
+    [SerializeField] private Transform visual;               // 비주얼
+    [SerializeField] private SpriteRenderer spriteRenderer;  // 렌더러
     [SerializeField] private float radius = 0.1f;       // 반지름
     [SerializeField] private float lifeTime = 30f;      // 생명 주기
 
@@ -21,7 +22,7 @@ public class Projectile : MonoBehaviour
 
     private readonly List<HexTile> _candidates = new(16);
 
-    public void Initialize(HexGridGenerator grid, Vector2 direction, double damage, float speed)
+    public void Initialize(HexGridGenerator grid, Vector2 direction, double damage, float speed, Color color)
     {
         _grid = grid;
 
@@ -32,6 +33,8 @@ public class Projectile : MonoBehaviour
         _damage = damage;
         _speed = speed;
         _elapsedTime = 0f;
+
+        spriteRenderer.color = color;
 
         _generationId = grid.GenerationId;
 

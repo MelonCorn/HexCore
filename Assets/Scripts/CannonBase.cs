@@ -23,7 +23,8 @@ public abstract class CannonBase : MonoBehaviour
 
     private float _attackTimer;                             // 발사 타이머
 
-
+    [Header("비주얼 설정")]
+    [SerializeField] private SpriteRenderer[] colorRenderers;
 
     [Header("조준 설정")]
     [SerializeField] protected Transform barrelPivot;         // 회전 중심
@@ -50,6 +51,16 @@ public abstract class CannonBase : MonoBehaviour
         Grid = grid;
         _upgradeData = upgradeData;
         _attackTimer = 0f;
+        ApplyColor();
+    }
+
+    // 색상 적용
+    private void ApplyColor()
+    {
+        foreach (SpriteRenderer renderer in colorRenderers)
+        {
+            renderer.color = data.cannonColor;
+        }
     }
 
 

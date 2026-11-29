@@ -29,7 +29,13 @@ public class CannonDataSO : ScriptableObject
 
     public double purchaseCost;             // 가격
 
+    [Min(1)]
+    public int slotOrder = 1;               // 대포 정렬 순서
+
     public Sprite icon;                     // 아이콘
+
+    [Header("색상")]
+    public Color cannonColor = Color.white;
 
     [Header("업그레이드 목록")]
     public List<CannonUpgradeDef> upgrades = new();
