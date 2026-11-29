@@ -13,8 +13,28 @@ MonoBehaviour:
   m_Name: BasicCannonData
   m_EditorClassIdentifier: Assembly-CSharp::CannonDataSO
   cannonName: BasicCannon
-  baseDamage: 100
-  baseAttackInterval: 1
-  baseProjectileSpeed: 50
+  targetingType: 0
   purchaseCost: 0
   icon: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
+  upgrades:
+  - type: 0
+    baseValue: 25
+    growthType: 1
+    growthValue: 1.2
+    baseCost: 50
+    costMultiplier: 1.3
+    maxLevel: 0
+  - type: 1
+    baseValue: 1
+    growthType: 1
+    growthValue: 0.95
+    baseCost: 100
+    costMultiplier: 1.3
+    maxLevel: 40
+  - type: 2
+    baseValue: 8
+    growthType: 1
+    growthValue: 1.1
+    baseCost: 80
+    costMultiplier: 1.3
+    maxLevel: 10

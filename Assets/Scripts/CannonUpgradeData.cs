@@ -35,12 +35,17 @@ public class CannonUpgradeData
     {
         return _states[type].Level;
     }
+    // 최대 레벨 확인
+    public int GetMaxLevel(CannonUpgradeType type)
+    {
+        return _states[type].Definition.maxLevel;
+    }
     // 능력치확인
     public double GetValue(CannonUpgradeType type)
     {
         return _states[type].Value;
     }
-    // 최대레벨확인
+    // 최대레벨 여부 확인
     public bool IsMaxLevel(CannonUpgradeType type)
     {
         UpgradeState state = _states[type];

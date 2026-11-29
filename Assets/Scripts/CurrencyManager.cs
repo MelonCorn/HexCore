@@ -47,7 +47,7 @@ public class CurrencyManager : MonoBehaviour
     public bool TrySpendShard(double amount)
     {
         if (amount < 0 ||
-            double.IsFinite(amount) ||
+            double.IsFinite(amount) == false ||
             Shard < amount)
             return false;
 
