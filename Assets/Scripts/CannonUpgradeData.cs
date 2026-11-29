@@ -14,7 +14,7 @@ public class CannonUpgradeData
 
     public CannonUpgradeData(CannonDataSO data)
     {
-        foreach (var def in data.upgrades)
+        foreach (var def in data.shardUpgrades)
         {
             _states.Add(def.type, new UpgradeState
             {

@@ -18,7 +18,7 @@ MonoBehaviour:
   slotOrder: 1
   icon: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
   cannonColor: {r: 1, g: 0.29803923, b: 0.29803923, a: 1}
-  upgrades:
+  shardUpgrades:
   - type: 0
     baseValue: 25
     growthType: 1
@@ -32,11 +32,14 @@ MonoBehaviour:
     growthValue: 0.95
     baseCost: 100
     costMultiplier: 1.3
-    maxLevel: 40
+    maxLevel: 39
   - type: 2
     baseValue: 8
     growthType: 1
     growthValue: 1.1
     baseCost: 80
     costMultiplier: 1.3
-    maxLevel: 10
+    maxLevel: 9
+  coreUpgrades:
+  - type: 0
+    maxLevel: 7

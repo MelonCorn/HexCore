@@ -19,6 +19,12 @@ public enum UpgradeGrowthType
     Multi                   // 배율
 }
 
+public enum CoreUpgradeType
+{
+    Ricochet,           // 도탄
+    Split,              // 분열
+    Piercing            // 관통
+}
 
 [CreateAssetMenu(menuName = "Scriptable Objects/Cannon Data")]
 public class CannonDataSO : ScriptableObject
@@ -37,6 +43,9 @@ public class CannonDataSO : ScriptableObject
     [Header("색상")]
     public Color cannonColor = Color.white;
 
-    [Header("업그레이드 목록")]
-    public List<CannonUpgradeDef> upgrades = new();
+    [Header("조각 업그레이드 목록")]
+    public List<CannonUpgradeDef> shardUpgrades = new();
+
+    [Header("코어 업그레이드 목록")]
+    public List<CoreUpgradeDef> coreUpgrades = new();
 }

@@ -2,7 +2,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class UpgradeItemUI : MonoBehaviour
+public class ShardUpgradeItemUI : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI nameText;
     [SerializeField] private TextMeshProUGUI levelText;
@@ -76,7 +76,7 @@ public class UpgradeItemUI : MonoBehaviour
         valueText.text = $"{FormatValue(value)} → {FormatValue(nextValue)}";
         // 비용
         double cost = _upgradeData.GetCost(_type);
-        costText.text = cost.ToString("N0");
+        costText.text = cost.ToString("N0") + " Shard";
 
         // 버튼 상호작용
         upgradeButton.interactable =

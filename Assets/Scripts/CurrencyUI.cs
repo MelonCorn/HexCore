@@ -28,7 +28,7 @@ public class CurrencyUI : MonoBehaviour
     private void UpdateShard(double shard)
     {
         // 텍스트 갱신
-        shardText.text = shard.ToString("N0");
+        shardText.text = shard.ToString("N0") + "Shard";
     }
 
 
@@ -36,6 +36,6 @@ public class CurrencyUI : MonoBehaviour
     private void UpdateCore(int core)
     {
         // 텍스트 갱신
-        coreText.text = core.ToString("N0");
+        coreText.text = core.ToString("N0") + "Core";
     }
 }
