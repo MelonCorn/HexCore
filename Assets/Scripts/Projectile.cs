@@ -5,7 +5,6 @@ public class Projectile : MonoBehaviour
 {
     [SerializeField] private Transform visual;                  // 비주얼
     [SerializeField] private SpriteRenderer spriteRenderer;     // 렌더러
-    [SerializeField] private float radius = 0.1f;               // 반지름
     [SerializeField] private float lifeTime = 30f;              // 생명주기
 
     private const float CollisionOffset = 0.001f;               // 튕김 시 떨어뜨리기용 보정
@@ -16,7 +15,8 @@ public class Projectile : MonoBehaviour
     private Vector2 _direction;                                 // 방향
 
     private double _damage;                                     
-    private float _speed;                                       
+    private float _speed;
+    private float _radius;
     private float _elapsedTime;                                 
     private int _generationId;                                  
                                                                 
@@ -35,7 +35,7 @@ public class Projectile : MonoBehaviour
     private readonly List<HexTile> _candidates = new(16);
 
 
-    public void Initialize(HexGridGenerator grid, Vector2 direction, double damage, float speed, Color color, ProjectileAbilityData abilities = default, Projectile splitPrefab = null, HexTile ignoredTile = null)
+    public void Initialize(HexGridGenerator grid, Vector2 direction, double damage, float speed, float radius, Color color, ProjectileAbilityData abilities = default, Projectile splitPrefab = null, HexTile ignoredTile = null)
     {
         _grid = grid;
 
@@ -45,6 +45,7 @@ public class Projectile : MonoBehaviour
 
         _damage = damage;
         _speed = speed;
+        _radius = radius;
         _elapsedTime = 0f;
 
         _abilities = abilities;
@@ -93,7 +94,7 @@ public class Projectile : MonoBehaviour
     // 비주얼 크기 설정
     private void ApplyVisualSize()
     {
-        float diameter = radius * 2f;
+        float diameter = _radius * 2f;
 
         visual.localScale = new Vector3(diameter, diameter, 1f);
     }
@@ -111,7 +112,7 @@ public class Projectile : MonoBehaviour
             Vector2 end = start + _direction * remainingDistance;
 
             // 충돌 검사
-            if (HexCollision.TryCast(_grid, start, end, radius, _candidates, out HexHit hit, _hasRicocheted, _ignoredTiles) == false)
+            if (HexCollision.TryCast(_grid, start, end, _radius, _candidates, out HexHit hit, _hasRicocheted, _ignoredTiles) == false)
             {
                 SetPosition(end);
                 return;
@@ -206,7 +207,7 @@ public class Projectile : MonoBehaviour
 
             Projectile projectile = Instantiate(_splitPrefab, worldPosition, Quaternion.identity);
 
-            projectile.Initialize(_grid,worldDirection, _damage * 0.5, _speed,spriteRenderer.color, ignoredTile: hit.Tile);
+            projectile.Initialize(_grid ,worldDirection, _damage * 0.5, _speed, _radius * 0.5f, spriteRenderer.color, ignoredTile: hit.Tile);
         }
     }
 

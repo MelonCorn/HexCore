@@ -3,6 +3,11 @@ using UnityEngine;
 
 public class HexTile : MonoBehaviour
 {
+
+    [Header("Health Colors")]
+    [SerializeField]
+    private Color[] healthColors;
+
     public Vector2Int Coordinate { get; private set; }              // 타일 좌표
 
     public double MaxHealth { get; private set; }                   // 체력
@@ -20,8 +25,6 @@ public class HexTile : MonoBehaviour
     private Vector3 _spawnBasePosition;     // 스폰 위치
     private Color _spawnBaseColor;          // 스폰 색상
     private SpriteRenderer _spriteRenderer;
-
-
 
     private void Awake()
     {
@@ -47,6 +50,9 @@ public class HexTile : MonoBehaviour
 
         // 체력 설정
         CurrentHealth = Math.Max(0, CurrentHealth - damage);
+
+        // 색상 설정
+        UpdateHealthColor();
 
         // 체력 변경 후 0 파괴 상태 체크
         if (IsDestroyed)
@@ -83,6 +89,23 @@ public class HexTile : MonoBehaviour
 
         Color color = _spawnBaseColor;
         color.a *= t;
+
+        _spriteRenderer.color = color;
+    }
+
+    // 색상 갱신
+    private void UpdateHealthColor()
+    {
+        if (healthColors.Length == 0 || MaxHealth <= 0)
+            return;
+
+        float ratio = Mathf.Clamp01((float)(CurrentHealth / MaxHealth));
+
+        int index = Mathf.Clamp(Mathf.FloorToInt((1f - ratio) * healthColors.Length), 0, healthColors.Length - 1);
+
+        Color color = healthColors[index];
+
+        color.a = _spriteRenderer.color.a;
 
         _spriteRenderer.color = color;
     }

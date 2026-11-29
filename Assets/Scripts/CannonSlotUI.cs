@@ -94,7 +94,7 @@ public class CannonSlotUI : MonoBehaviour
         priceText.gameObject.SetActive(!isOwned);
 
         if (isOwned == false)
-            priceText.text = $"{cannonData.purchaseCost:N0}";
+            priceText.text = $"{cannonData.purchaseCost:N0}\nShard";
 
         button.interactable = isOwned || currency.Shard >= cannonData.purchaseCost;
     }

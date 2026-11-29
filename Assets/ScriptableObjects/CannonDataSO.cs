@@ -39,6 +39,9 @@ public class CannonDataSO : ScriptableObject
 
     public TargetingType targetingType;     // 타게팅 타입
 
+    [Min(0.01f)]
+    public float projectileRadius = 0.1f;   // 투사체 반지름
+
     public double purchaseCost;             // 가격
 
     [Min(1)]
