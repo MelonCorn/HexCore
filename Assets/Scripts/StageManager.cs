@@ -35,6 +35,8 @@ public class StageManager : MonoBehaviour
             return;
 
         Stage = 1;
+        
+        grid.ResetCamera();
 
         _stageCoroutine = StartCoroutine(StageLoop());
     }

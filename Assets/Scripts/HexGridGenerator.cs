@@ -31,6 +31,9 @@ public class HexGridGenerator : MonoBehaviour
     [Header("카메라 세팅")]
     [SerializeField] private Camera targetCamera;                       // 조절 카메라
     [SerializeField, Min(0f)] private float cameraPadding = 0.3f;       // 카메라 패딩
+    [SerializeField] private Vector3 initialCameraPosition = new Vector3(0f, 0f, -10f); // 초기 위치
+    [SerializeField, Min(0.1f)] private float initialCameraSize = 2f;                   // 초기 사이즈
+
     private float _startCameraSize;                                     // 시작 카메라 사이즈
     private float _targetCameraSize;                                    // 목표 카메라 사이즈
 
@@ -326,6 +329,14 @@ public class HexGridGenerator : MonoBehaviour
         GenerationId++;
 
         ClearGrid();
+    }
+
+
+    // 카메라 초기화
+    public void ResetCamera()
+    {
+        targetCamera.transform.position = initialCameraPosition;
+        targetCamera.orthographicSize = initialCameraSize;
     }
 }
 
