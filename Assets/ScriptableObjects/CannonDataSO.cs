@@ -25,6 +25,12 @@ public enum CoreUpgradeType
     Split,              // 분열
     Piercing            // 관통
 }
+public struct ProjectileAbilityData
+{
+    public int Ricochet;
+    public int Split;
+    public int Piercing;
+}
 
 [CreateAssetMenu(menuName = "Scriptable Objects/Cannon Data")]
 public class CannonDataSO : ScriptableObject

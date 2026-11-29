@@ -198,7 +198,7 @@ public static class HexCollision
 
 
     // 충돌 거리 가장 짧은 타일 반환
-    public static bool TryCast(HexGridGenerator grid, Vector2 start, Vector2 end, float radius, List<HexTile> candidates, out HexHit hit)
+    public static bool TryCast(HexGridGenerator grid, Vector2 start, Vector2 end, float radius, List<HexTile> candidates, out HexHit hit ,bool ignore = false, HashSet<HexTile> ignoredTiles = null)
     {
         hit = default;
 
@@ -222,11 +222,19 @@ public static class HexCollision
             if (tile == null || tile.IsDestroyed)
                 continue;
 
+            // 이미 관통한 타일 제외
+            if (ignoredTiles != null && ignoredTiles.Contains(tile) == true)
+                continue;
+
             // 논리좌표를 실제 좌표로
             Vector2 center = HexUtil.ToLocalPosition(tile.Coordinate);
 
-            // 
-            if (!TrySweepHex(start, end, radius, center, out float distance, out Vector2 normal))
+            
+            if (TrySweepHex(start, end, radius, center, out float distance, out Vector2 normal) == false)
+                continue;
+
+            // 튕김 이후 타일에서 멀어지는 접촉은 무시
+            if (ignore && distance <= Epsilon && Vector2.Dot(direction, normal) >= 0f)
                 continue;
 
             // 가장 가까운 충돌만 저장

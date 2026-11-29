@@ -8,6 +8,7 @@ public class CannonManager : MonoBehaviour
     [SerializeField] private HexGridGenerator grid;
     [SerializeField] private CurrencyManager currency;
     [SerializeField] private CannonUpgradeManager upgradeManager;
+    [SerializeField] private CoreUpgradeManager coreUpgradeManager;
     [SerializeField] private CannonUpgradeUI upgradeUI;         // 테스트용 임시
 
     [Header("대포 프리팹")]
@@ -54,7 +55,7 @@ public class CannonManager : MonoBehaviour
 
         cannon.transform.localPosition = Vector3.zero;
 
-        cannon.Initialize(grid, upgradeData);
+        cannon.Initialize(grid, upgradeData, coreUpgradeManager);
 
         _ownedCannons.Add(cannon);
 

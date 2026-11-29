@@ -10,6 +10,6 @@ public class ProjectileCannon : CannonBase
         Projectile projectile = Instantiate(projectilePrefab, firePoint.position, Quaternion.identity);
 
         // 투사체 초기화
-        projectile.Initialize(Grid, barrelPivot.up, Damage, ProjectileSpeed, Data.cannonColor);
+        projectile.Initialize(Grid, barrelPivot.up, Damage, ProjectileSpeed, Data.cannonColor, CoreUpgrades.GetAbilityData(Data), projectilePrefab);
     }
 }

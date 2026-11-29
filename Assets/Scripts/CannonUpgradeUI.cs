@@ -52,7 +52,7 @@ public class CannonUpgradeUI : MonoBehaviour
 
         _selectedCannon = cannonData;
 
-        cannonNameText.text = cannonData.cannonName;
+        cannonNameText.text = cannonData.cannonName + " Cannon";
 
         // 조각 업그레이드 항목 생성
         foreach (var def in cannonData.shardUpgrades)

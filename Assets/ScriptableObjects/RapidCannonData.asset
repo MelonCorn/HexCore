@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CannonDataSO
   cannonName: Rapid
   targetingType: 0
-  purchaseCost: 200
+  purchaseCost: 10
   slotOrder: 3
   icon: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
   cannonColor: {r: 0.29803923, g: 0.3529412, b: 1, a: 1}

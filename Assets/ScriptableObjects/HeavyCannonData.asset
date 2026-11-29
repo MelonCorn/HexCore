@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CannonDataSO
   cannonName: Heavy
   targetingType: 0
-  purchaseCost: 100
+  purchaseCost: 10
   slotOrder: 2
   icon: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
   cannonColor: {r: 1, g: 0.7514444, b: 0.2980392, a: 1}
@@ -42,4 +42,4 @@ MonoBehaviour:
     maxLevel: 9
   coreUpgrades:
   - type: 1
-    maxLevel: 2
+    maxLevel: 5

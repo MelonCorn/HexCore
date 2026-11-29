@@ -3,15 +3,16 @@ using System;
 
 public abstract class CannonBase : MonoBehaviour
 {
+
+
     [SerializeField] private CannonDataSO data;             // 대포 데이터
 
-
-
-    protected HexGridGenerator Grid { get; private set; }   // 그리드 생성기
-
-    public CannonDataSO Data => data;                       
+    public CannonDataSO Data => data;
 
     private CannonUpgradeData _upgradeData;                 // 업글 데이터
+
+    protected HexGridGenerator Grid { get; private set; }   // 그리드 생성기
+    protected CoreUpgradeManager CoreUpgrades { get; private set; } // 코어 업글 레벨 조회용
 
 
     public double Damage => _upgradeData.GetValue(CannonUpgradeType.Damage);                                // 대미지
@@ -19,6 +20,8 @@ public abstract class CannonBase : MonoBehaviour
     public float AttackInterval => (float)_upgradeData.GetValue(CannonUpgradeType.AttackRate);              // 발사속도
 
     public float ProjectileSpeed => (float)_upgradeData.GetValue(CannonUpgradeType.ProjectileSpeed);        // 투사체 속도
+
+    protected virtual float CurrentAttackInterval => AttackInterval;
 
 
     private float _attackTimer;                             // 발사 타이머
@@ -42,14 +45,15 @@ public abstract class CannonBase : MonoBehaviour
     private float _rotationElapsed;             // 현재 회전 경과
     private float _rotationDuration;            // 회전 시간
 
-    protected virtual float CurrentAttackInterval => AttackInterval;
+
 
 
     // 초기화
-    public void Initialize(HexGridGenerator grid, CannonUpgradeData upgradeData)
+    public void Initialize(HexGridGenerator grid, CannonUpgradeData upgradeData, CoreUpgradeManager coreUpgradeManager)
     {
         Grid = grid;
         _upgradeData = upgradeData;
+        CoreUpgrades = coreUpgradeManager;
         _attackTimer = 0f;
         ApplyColor();
     }
